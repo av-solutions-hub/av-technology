@@ -1,113 +1,1143 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AV Solutions Hub — practical learning for professional audio visual, conferencing, control and collaboration technology.">
-  <meta name="theme-color" content="#0b1220">
-  <title>AV Solutions Hub | Learn Professional AV</title>
-  <style>
-    :root{--bg:#0b1220;--panel:#111c30;--panel2:#15233b;--text:#edf4ff;--muted:#a9b8cf;--blue:#53a7ff;--cyan:#54e0d0;--line:rgba(255,255,255,.11);--white:#fff}
-    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    header{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-    nav{height:95px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}.logo {width: 75px;height: 75px;object-fit: cover;border-radius: 50%;display: block;flex-shrink: 0;}
-    .navlinks{display:flex;gap:25px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--white)}.menu{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 11px;border-radius:9px}
-    .hero{padding:94px 0 78px;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:550px;height:550px;border-radius:50%;background:radial-gradient(circle,rgba(52,139,255,.22),transparent 68%);right:-150px;top:-210px;pointer-events:none}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-size:13px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase}.dot{width:7px;height:7px;background:var(--cyan);border-radius:50%}
-    h1{font-size:clamp(42px,7vw,72px);line-height:1.06;letter-spacing:-2.8px;max-width:800px;margin:22px 0}.gradient{background:linear-gradient(90deg,#fff 5%,#83c6ff 55%,#65e5d3);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .hero p{max-width:660px;color:var(--muted);font-size:18px;margin:0 0 30px}.actions{display:flex;gap:13px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:11px;font-weight:750;font-size:14px;transition:.2s;border:1px solid transparent}.btn.primary{background:linear-gradient(120deg,var(--blue),var(--cyan));color:#061321}.btn.secondary{border-color:var(--line);background:rgba(255,255,255,.035)}.btn:hover{transform:translateY(-10px)}
-    .stats{display:flex;gap:34px;margin-top:54px;flex-wrap:wrap}.stat strong{display:block;font-size:21px}.stat span{font-size:12px;color:var(--muted)}
-    section{padding:74px 0}.section-head{max-width:650px;margin-bottom:30px}.kicker{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.section-head h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1.2px;line-height:1.15;margin:10px 0}.section-head p{color:var(--muted);margin:0}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(145deg,rgba(21,35,59,.94),rgba(15,26,44,.94));border:1px solid var(--line);border-radius:17px;padding:23px;min-height:190px}.card .icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(83,167,255,.13);font-size:21px;margin-bottom:18px}.card h3{font-size:18px;margin:0 0 7px}.card p{font-size:14px;color:var(--muted);margin:0}
-    .feature{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;background:linear-gradient(120deg,#12213a,#101b2e);border:1px solid var(--line);border-radius:22px;padding:34px}.feature h2{font-size:34px;line-height:1.15;margin:10px 0}.feature p{color:var(--muted)}.feature-visual{min-height:240px;border-radius:16px;background:radial-gradient(circle at 75% 25%,rgba(84,224,208,.28),transparent 35%),linear-gradient(135deg,#1b3d65,#10192b);display:grid;place-items:center;border:1px solid rgba(255,255,255,.1)}.play{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#071322;font-size:28px;padding-left:4px;box-shadow:0 10px 40px rgba(83,167,255,.2)}
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{padding:20px;border-left:2px solid var(--blue);background:rgba(255,255,255,.025);border-radius:0 12px 12px 0}.step b{font-size:13px;color:var(--cyan)}.step h3{margin:7px 0;font-size:17px}.step p{margin:0;color:var(--muted);font-size:14px}
-    .cta{background:linear-gradient(110deg,rgba(83,167,255,.16),rgba(84,224,208,.09));border:1px solid var(--line);border-radius:22px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:25px}.cta h2{margin:0 0 6px;font-size:30px}.cta p{margin:0;color:var(--muted)}
-    footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-    @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.feature{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.navlinks{display:none;position:absolute;top:72px;left:0;right:0;padding:18px 22px;background:#0d1728;border-bottom:1px solid var(--line);flex-direction:column;gap:14px}.navlinks.show{display:flex}.menu{display:block}}
-    @media(max-width:540px){.wrap{width:min(100% - 30px,1120px)}.hero{padding:70px 0 55px}h1{letter-spacing:-1.8px}.hero p{font-size:16px}.grid{grid-template-columns:1fr}.stats{gap:22px}.feature,.cta{padding:24px}.cta{align-items:flex-start;flex-direction:column}.brand{font-size:14px}}
-  </style> 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="AV Solutions Hub - Learn professional AV technology, troubleshooting, tutorials, DSP, video conferencing and collaboration systems.">
+
+<meta name="theme-color" content="#F8FAFC">
+
+<title>AV Solutions Hub | Professional AV Learning</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --bg:#F8FAFC;
+  --white:#FFFFFF;
+  --text:#172033;
+  --muted:#64748B;
+  --blue:#2563EB;
+  --blue-light:#EFF6FF;
+  --orange:#F97316;
+  --red:#FEE2E2;
+  --border:#E2E8F0;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:130px;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Poppins',sans-serif;
+  line-height:1.7;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+.wrap {
+  width:min(1160px,calc(100% - 40px));
+  margin:auto;
+}
+
+/* HEADER */
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(255,255,255,.97);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-container {
+  min-height:100px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:12px 0;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:800;
+  font-size:17px;
+  color:#172033;
+  white-space:nowrap;
+}
+
+.logo {
+  width:70px;
+  height:70px;
+  object-fit:cover;
+  border-radius:50%;
+  flex-shrink:0;
+}
+
+.nav-right {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:10px;
+}
+
+.search-area {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.search-box {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  width:300px;
+  background:#F1F5F9;
+  border:1px solid #CBD5E1;
+  border-radius:9px;
+  padding:8px 12px;
+}
+
+.search-box input {
+  width:100%;
+  border:none;
+  outline:none;
+  background:transparent;
+  color:var(--text);
+  font-family:inherit;
+  font-size:12px;
+}
+
+.search-icon {
+  color:var(--blue);
+  font-size:19px;
+}
+
+.clear-btn {
+  background:#E2E8F0;
+  color:#334155;
+  border:none;
+  border-radius:7px;
+  padding:8px 12px;
+  font-family:inherit;
+  font-size:11px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.clear-btn:hover {
+  background:#CBD5E1;
+}
+
+.navlinks {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:19px;
+}
+
+.navlinks a {
+  font-size:12px;
+  font-weight:600;
+  color:#475569;
+  transition:.2s;
+  white-space:nowrap;
+}
+
+.navlinks a:hover {
+  color:var(--blue);
+}
+
+.menu {
+  display:none;
+  background:var(--blue-light);
+  border:1px solid var(--border);
+  color:var(--blue);
+  padding:9px 13px;
+  border-radius:8px;
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  padding:85px 0 75px;
+  background:linear-gradient(120deg,#EFF6FF,#F8FAFC 65%,#ECFEFF);
+  position:relative;
+  overflow:hidden;
+}
+
+.eyebrow {
+  color:var(--blue);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+
+h1 {
+  font-size:clamp(38px,6vw,68px);
+  line-height:1.18;
+  letter-spacing:-2px;
+  max-width:800px;
+  margin:18px 0;
+}
+
+.gradient {
+  background:linear-gradient(90deg,#2563EB,#0891B2);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero p {
+  max-width:680px;
+  color:var(--muted);
+  font-size:16px;
+  margin-bottom:28px;
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:13px;
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:12px 19px;
+  border-radius:9px;
+  font-size:13px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+}
+
+.btn.primary {
+  background:var(--blue);
+  color:white;
+}
+
+.btn.secondary {
+  background:white;
+  color:var(--blue);
+  border:1px solid #CBD5E1;
+}
+
+/* YOUTUBE BUTTON */
+
+.btn.youtube {
+  background:#FEE2E2;
+  color:#DC2626;
+  border:1px solid #FECACA;
+}
+
+.btn.youtube:hover {
+  background:#FECACA;
+}
+
+.youtube-icon {
+  font-size:19px;
+}
+
+.stats {
+  display:flex;
+  flex-wrap:wrap;
+  gap:40px;
+  margin-top:45px;
+}
+
+.stat strong {
+  display:block;
+  font-size:20px;
+  color:var(--text);
+}
+
+.stat span {
+  font-size:11px;
+  color:var(--muted);
+}
+
+/* COMMON SECTIONS */
+
+section {
+  padding:70px 0;
+}
+
+.section-head {
+  max-width:700px;
+  margin-bottom:30px;
+}
+
+.kicker {
+  font-size:11px;
+  color:var(--blue);
+  font-weight:800;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+
+.section-head h2 {
+  font-size:clamp(27px,4vw,39px);
+  line-height:1.3;
+  margin:9px 0;
+}
+
+.section-head p {
+  color:var(--muted);
+  font-size:14px;
+  margin:0;
+}
+
+/* CARDS */
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:23px;
+  min-height:190px;
+  box-shadow:0 4px 15px rgba(15,23,42,.035);
+  transition:.25s;
+}
+
+.card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 10px 25px rgba(15,23,42,.08);
+  border-color:#93C5FD;
+}
+
+.card .icon {
+  width:45px;
+  height:45px;
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  background:var(--blue-light);
+  font-size:22px;
+  margin-bottom:15px;
+}
+
+.card h3 {
+  font-size:16px;
+  margin:0 0 7px;
+}
+
+.card p {
+  font-size:12px;
+  color:var(--muted);
+  margin:0 0 13px;
+}
+
+.card-link {
+  color:var(--blue);
+  font-size:12px;
+  font-weight:700;
+}
+
+/* DIFFERENT SECTION BACKGROUNDS */
+
+#topics {
+  background:#FFFFFF;
+}
+
+#library {
+  background:#EFF6FF;
+}
+
+#troubleshooting {
+  background:#FFF7ED;
+}
+
+#tutorials {
+  background:#F0FDFA;
+}
+
+#blog {
+  background:#F5F3FF;
+}
+
+#about {
+  background:#FFFFFF;
+}
+
+/* FEATURE */
+
+.feature {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:35px;
+  align-items:center;
+  background:#EFF6FF;
+  border:1px solid #DBEAFE;
+  border-radius:20px;
+  padding:32px;
+}
+
+.feature h2 {
+  font-size:30px;
+  line-height:1.3;
+  margin:10px 0;
+}
+
+.feature p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.feature-visual {
+  min-height:240px;
+  border-radius:15px;
+  background:linear-gradient(135deg,#DBEAFE,#CFFAFE);
+  display:grid;
+  place-items:center;
+}
+
+.play {
+  width:75px;
+  height:75px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#DC2626;
+  color:white;
+  font-size:26px;
+}
+
+/* BLOG */
+
+.blog-tag {
+  display:inline-block;
+  background:#EDE9FE;
+  color:#6D28D9;
+  font-size:10px;
+  font-weight:700;
+  padding:4px 9px;
+  border-radius:5px;
+  margin-bottom:12px;
+}
+
+/* CTA */
+
+.cta {
+  background:linear-gradient(110deg,#DBEAFE,#CCFBF1);
+  border:1px solid #BFDBFE;
+  border-radius:18px;
+  padding:35px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.cta h2 {
+  margin:0 0 7px;
+  font-size:26px;
+}
+
+.cta p {
+  color:var(--muted);
+  font-size:13px;
+  margin:0;
+}
+
+/* CONTACT */
+
+.contact-box {
+  background:#F8FAFC;
+  border:1px solid var(--border);
+  padding:25px;
+  border-radius:14px;
+}
+
+.contact-box p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* SEARCH RESULTS */
+
+.no-results {
+  display:none;
+  padding:20px;
+  margin-top:20px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:#64748B;
+  text-align:center;
+  font-size:13px;
+}
+
+.search-highlight {
+  outline:2px solid var(--blue);
+}
+
+/* FOOTER */
+
+footer {
+  padding:28px 0;
+  background:#172033;
+  color:#CBD5E1;
+  font-size:11px;
+}
+
+.foot {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:900px) {
+
+  .nav-container {
+    align-items:flex-start;
+  }
+
+  .nav-right {
+    width:100%;
+  }
+
+  .navlinks {
+    gap:12px;
+  }
+
+  .navlinks a {
+    font-size:11px;
+  }
+
+  .search-box {
+    width:250px;
+  }
+
+}
+
+@media(max-width:700px) {
+
+  .nav-container {
+    flex-wrap:wrap;
+    align-items:center;
+  }
+
+  .brand {
+    font-size:13px;
+  }
+
+  .logo {
+    width:55px;
+    height:55px;
+  }
+
+  .menu {
+    display:block;
+  }
+
+  .nav-right {
+    width:100%;
+    align-items:stretch;
+  }
+
+  .search-area {
+    width:100%;
+  }
+
+  .search-box {
+    flex:1;
+    width:auto;
+  }
+
+  .navlinks {
+    display:none;
+    flex-direction:column;
+    align-items:flex-start;
+    background:#FFFFFF;
+    padding:15px;
+    border:1px solid var(--border);
+    border-radius:10px;
+  }
+
+  .navlinks.show {
+    display:flex;
+  }
+
+  .grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .feature {
+    grid-template-columns:1fr;
+  }
+
+  .cta {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+}
+
+@media(max-width:480px) {
+
+  .wrap {
+    width:calc(100% - 30px);
+  }
+
+  .hero {
+    padding:60px 0;
+  }
+
+  h1 {
+    letter-spacing:-1px;
+  }
+
+  .grid {
+    grid-template-columns:1fr;
+  }
+
+  .stats {
+    gap:20px;
+  }
+
+  .feature {
+    padding:22px;
+  }
+
+  .cta {
+    padding:23px;
+  }
+
+}
+
+</style>
 </head>
+
 <body>
+
 <header>
-  <div class="wrap">
-    <nav>
-  <a class="brand" href="#home"><img src="av-logo.webp"alt="AV Solutions Hub Logo"class="logo"><span>AV SOLUTIONS HUB</span></a>   
-      <div class="navlinks" id="navlinks">
-        <a href="#topics">What you'll learn</a><a href="#about">About</a><a href="#start">Get started</a>
-      </div>
-      <button class="menu" id="menu" aria-label="Toggle navigation">☰</button>
-    </nav>
-  </div>
+<div class="wrap">
+
+<nav class="nav-container">
+
+<a class="brand" href="#home">
+<img src="av-logo.webp" alt="AV Solutions Hub Logo" class="logo">
+<span>AV SOLUTIONS HUB</span>
+</a>
+
+<div class="nav-right">
+
+<!-- SEARCH BAR -->
+
+<div class="search-area">
+
+<div class="search-box">
+<span class="search-icon">⌕</span>
+<input type="search" id="siteSearch" placeholder="Search AV Solutions Hub..." aria-label="Search AV Solutions Hub">
+</div>
+
+<button class="clear-btn" id="clearSearch" type="button">
+Clear
+</button>
+
+</div>
+
+<!-- TOP NAVIGATION -->
+
+<div class="navlinks" id="navlinks">
+
+<a href="#library">AV Library</a>
+<a href="#troubleshooting">Troubleshooting</a>
+<a href="#tutorials">Tutorials</a>
+<a href="#blog">Blog</a>
+<a href="#about">About & Contact</a>
+
+</div>
+
+</div>
+
+<button class="menu" id="menu" aria-label="Toggle navigation">
+☰
+</button>
+
+</nav>
+</div>
 </header>
+
 <main>
-  <section class="hero" id="home">
-    <div class="wrap">
-      <div class="eyebrow"><span class="dot"></span> Professional AV made practical</div>
-      <h1>Understand AV.<br><span class="gradient">Build confidence.</span></h1>
-      <p>Learn professional audio visual technology through clear, practical tutorials. From meeting-room systems to signal flow and troubleshooting — grow your AV skills one concept at a time.</p>
-      <div class="actions">
-        <a class="btn primary" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub" target="_blank" rel="noopener">▶ Explore YouTube</a>
-        <a class="btn secondary" href="#topics">Explore learning topics <span>→</span></a>
-      </div>
-      <div class="stats">
-        <div class="stat"><strong>Practical</strong><span>Real-world AV concepts</span></div>
-        <div class="stat"><strong>Easy to follow</strong><span>Simple explanations</span></div>
-        <div class="stat"><strong>Hindi + English</strong><span>Accessible learning</span></div>
-      </div>
-    </div>
-  </section>
 
-  <section id="topics">
-    <div class="wrap">
-      <div class="section-head"><div class="kicker">Explore the technology</div><h2>Build your professional AV knowledge</h2><p>Explore the core technologies used in modern meeting rooms, collaboration spaces and integrated AV environments.</p></div>
-      <div class="grid">
-        <article class="card"><div class="icon">🎙️</div><h3>Microphones & Audio</h3><p>Understand microphone types, pickup patterns, gain structure and clear speech capture.</p></article>
-        <article class="card"><div class="icon">🎚️</div><h3>DSP & Signal Flow</h3><p>Learn how audio signals move through a system, and how DSP processing supports great sound.</p></article>
-        <article class="card"><div class="icon">🔊</div><h3>Speakers & Amplifiers</h3><p>Explore speaker systems, amplification basics, coverage and practical audio connections.</p></article>
-        <article class="card"><div class="icon">📹</div><h3>Video Conferencing</h3><p>Get familiar with room systems, cameras, codecs, displays and meeting-room workflows.</p></article>
-        <article class="card"><div class="icon">🔌</div><h3>Connectivity & Switching</h3><p>Understand HDMI, USB-C, extenders, switchers and wired content-sharing setups.</p></article>
-        <article class="card"><div class="icon">🛠️</div><h3>Troubleshooting</h3><p>Develop a structured approach to diagnosing common AV installation and support issues.</p></article>
-      </div>
-    </div>
-  </section>
+<!-- HOME -->
 
-  <section id="about">
-    <div class="wrap">
-      <div class="feature">
-        <div><div class="kicker">About AV Solutions Hub</div><h2>Learn the technology behind every great meeting.</h2><p>AV Solutions Hub is an educational channel for AV engineers, IT professionals and technicians. The goal is to make professional AV topics easier to understand with concise tutorials, useful examples and practical explanations in Hindi and English.</p><a class="btn secondary" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub" target="_blank" rel="noopener">Find the channel <span>→</span></a></div>
-        <div class="feature-visual" aria-label="Video learning illustration"><div class="play">▶</div></div>
-      </div>
-    </div>
-  </section>
+<section class="hero" id="home">
 
-  <section>
-    <div class="wrap">
-      <div class="section-head"><div class="kicker">A simple learning path</div><h2>Learn step by step</h2><p>Start with the fundamentals, understand how devices connect, then build confidence troubleshooting complete systems.</p></div>
-      <div class="steps">
-        <div class="step"><b>01 — UNDERSTAND</b><h3>Learn the components</h3><p>Know what each device does and where it fits in an AV system.</p></div>
-        <div class="step"><b>02 — CONNECT</b><h3>Follow the signal path</h3><p>Understand signal flow, connections and how devices work together.</p></div>
-        <div class="step"><b>03 — TROUBLESHOOT</b><h3>Apply practical thinking</h3><p>Use a systematic method to isolate faults and verify the solution.</p></div>
-      </div>
-    </div>
-  </section>
+<div class="wrap">
 
-  <section id="start">
-    <div class="wrap">
-      <div class="cta">
-        <div><h2>Ready to level up your AV skills?</h2><p>Explore tutorials and keep learning with AV Solutions Hub.</p></div>
-        <a class="btn primary" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub" target="_blank" rel="noopener">Visit YouTube <span>↗</span></a>
-      </div>
-    </div>
-  </section>
+<div class="eyebrow">● Professional AV made practical</div>
+
+<h1>
+Understand AV.<br>
+<span class="gradient">Build confidence.</span>
+</h1>
+
+<p>
+Learn professional audio visual technology through clear, practical tutorials. From meeting-room systems to signal flow and troubleshooting — grow your AV skills one concept at a time.
+</p>
+
+<div class="actions">
+
+<a class="btn youtube" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub" target="_blank" rel="noopener">
+<span class="youtube-icon">▶</span>
+Explore YouTube
+</a>
+
+<a class="btn secondary" href="#library">
+Explore AV Library →
+</a>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<strong>Practical</strong>
+<span>Real-world AV concepts</span>
+</div>
+
+<div class="stat">
+<strong>Easy to follow</strong>
+<span>Simple explanations</span>
+</div>
+
+<div class="stat">
+<strong>Hindi + English</strong>
+<span>Accessible learning</span>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- AV TOPICS -->
+
+<section id="topics">
+
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Explore the technology</div>
+<h2>Build your professional AV knowledge</h2>
+<p>Explore the core technologies used in modern meeting rooms, collaboration spaces and integrated AV environments.</p>
+</div>
+
+<div class="grid">
+
+<article class="card" data-search="microphones audio microphone pickup patterns gain">
+<div class="icon">🎙️</div>
+<h3>Microphones & Audio</h3>
+<p>Understand microphone types, pickup patterns, gain structure and clear speech capture.</p>
+<a href="#library" class="card-link">Explore →</a>
+</article>
+
+<article class="card" data-search="dsp signal flow audio processing tesira biamp">
+<div class="icon">🎚️</div>
+<h3>DSP & Signal Flow</h3>
+<p>Learn how audio signals move through a system and how DSP processing supports great sound.</p>
+<a href="#library" class="card-link">Explore →</a>
+</article>
+
+<article class="card" data-search="speakers amplifiers audio coverage">
+<div class="icon">🔊</div>
+<h3>Speakers & Amplifiers</h3>
+<p>Explore speaker systems, amplification basics and practical audio connections.</p>
+<a href="#library" class="card-link">Explore →</a>
+</article>
+
+<article class="card" data-search="video conferencing teams rooms cameras codec displays">
+<div class="icon">📹</div>
+<h3>Video Conferencing</h3>
+<p>Get familiar with room systems, cameras, codecs and meeting-room workflows.</p>
+<a href="#library" class="card-link">Explore →</a>
+</article>
+
+<article class="card" data-search="hdmi usb c connectivity switching extenders">
+<div class="icon">🔌</div>
+<h3>Connectivity & Switching</h3>
+<p>Understand HDMI, USB-C, extenders, switchers and content-sharing setups.</p>
+<a href="#library" class="card-link">Explore →</a>
+</article>
+
+<article class="card" data-search="troubleshooting installation support">
+<div class="icon">🛠️</div>
+<h3>AV Troubleshooting</h3>
+<p>Develop a structured approach to diagnosing common AV installation and support issues.</p>
+<a href="#troubleshooting" class="card-link">Explore →</a>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- AV LIBRARY -->
+
+<section id="library">
+
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Knowledge centre</div>
+<h2>AV Technology Library</h2>
+<p>Explore professional AV equipment, technology concepts, terminology and practical learning resources.</p>
+</div>
+
+<div class="grid">
+
+<article class="card" data-search="av equipment product specifications user manuals">
+<div class="icon">📚</div>
+<h3>AV Equipment Knowledge</h3>
+<p>Learn about AV devices, their functions, specifications and applications.</p>
+<a href="#topics" class="card-link">Explore equipment →</a>
+</article>
+
+<article class="card" data-search="av connections cables hdmi usb ethernet">
+<div class="icon">🔗</div>
+<h3>Connections & Cables</h3>
+<p>Understand HDMI, USB, Ethernet, audio connectors and signal transmission.</p>
+<a href="#topics" class="card-link">Learn connections →</a>
+</article>
+
+<article class="card" data-search="av terminology glossary technical terms">
+<div class="icon">📖</div>
+<h3>AV Terminology</h3>
+<p>Build your knowledge of important professional AV technical terms.</p>
+<a href="#topics" class="card-link">Learn terminology →</a>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- TROUBLESHOOTING -->
+
+<section id="troubleshooting">
+
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Technical support</div>
+<h2>AV Troubleshooting Guides</h2>
+<p>Learn systematic troubleshooting methods for common professional AV problems.</p>
+</div>
+
+<div class="grid">
+
+<article class="card" data-search="no audio microphone speaker sound troubleshooting">
+<div class="icon">🔇</div>
+<h3>No Audio Issues</h3>
+<p>Understand microphone, speaker, DSP and audio signal troubleshooting.</p>
+<a href="#tutorials" class="card-link">Learn more →</a>
+</article>
+
+<article class="card" data-search="video display hdmi no signal screen troubleshooting">
+<div class="icon">🖥️</div>
+<h3>Display & Video Issues</h3>
+<p>Diagnose no-signal conditions, display problems and HDMI connectivity.</p>
+<a href="#tutorials" class="card-link">Learn more →</a>
+</article>
+
+<article class="card" data-search="video conferencing teams room camera network troubleshooting">
+<div class="icon">📡</div>
+<h3>Meeting Room Issues</h3>
+<p>Learn troubleshooting for room systems, cameras, connectivity and meetings.</p>
+<a href="#tutorials" class="card-link">Learn more →</a>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- TUTORIALS -->
+
+<section id="tutorials">
+
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Watch and learn</div>
+<h2>Video Tutorials</h2>
+<p>Practical AV tutorials explained in simple Hindi and English for engineers and technicians.</p>
+</div>
+
+<div class="grid">
+
+<article class="card" data-search="wireless content sharing tutorial">
+<div class="icon">📲</div>
+<h3>Wireless Content Sharing</h3>
+<p>Understand wireless content sharing and meeting-room presentation workflows.</p>
+<a href="https://www.youtube.com/results?search_query=AV+Solutions+Hub+Wireless+Content+Sharing" target="_blank" rel="noopener" class="card-link">Watch on YouTube ↗</a>
+</article>
+
+<article class="card" data-search="wired content sharing hdmi usb c tutorial">
+<div class="icon">🔌</div>
+<h3>Wired Content Sharing</h3>
+<p>Learn USB-C, HDMI and AV switcher-based presentation connections.</p>
+<a href="https://www.youtube.com/results?search_query=AV+Solutions+Hub+Wired+Content+Sharing" target="_blank" rel="noopener" class="card-link">Watch on YouTube ↗</a>
+</article>
+
+<article class="card" data-search="av installation basics tutorial">
+<div class="icon">⚙️</div>
+<h3>AV Installation Basics</h3>
+<p>Understand AV installation practices, device connections and system setup.</p>
+<a href="https://www.youtube.com/results?search_query=AV+Solutions+Hub+AV+Installation" target="_blank" rel="noopener" class="card-link">Watch on YouTube ↗</a>
+</article>
+
+</div>
+
+<div style="margin-top:25px">
+<a class="btn youtube" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub" target="_blank" rel="noopener">
+▶ Visit YouTube Channel
+</a>
+</div>
+
+</div>
+</section>
+
+<!-- BLOG -->
+
+<section id="blog">
+
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Latest knowledge</div>
+<h2>AV Blog & Latest Updates</h2>
+<p>Explore professional AV concepts, technology updates and learning articles.</p>
+</div>
+
+<div class="grid">
+
+<article class="card" data-search="professional av technology latest trends">
+<div class="blog-tag">AV Technology</div>
+<h3>Understanding Professional AV Technology</h3>
+<p>Explore the technologies that make modern meeting rooms and collaboration spaces work.</p>
+<a href="#topics" class="card-link">Read more →</a>
+</article>
+
+<article class="card" data-search="av engineer troubleshooting tips">
+<div class="blog-tag">Engineering Tips</div>
+<h3>Improve Your AV Troubleshooting Skills</h3>
+<p>Learn why a systematic troubleshooting approach is important for AV engineers.</p>
+<a href="#troubleshooting" class="card-link">Read more →</a>
+</article>
+
+<article class="card" data-search="av learning career skills certifications">
+<div class="blog-tag">Career & Learning</div>
+<h3>Grow Your Professional AV Skills</h3>
+<p>Explore technical learning paths and important knowledge areas for AV professionals.</p>
+<a href="#tutorials" class="card-link">Read more →</a>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="wrap">
+
+<div class="feature">
+
+<div>
+
+<div class="kicker">About AV Solutions Hub</div>
+
+<h2>Learn the technology behind every great meeting.</h2>
+
+<p>
+AV Solutions Hub is an educational platform for AV engineers, IT professionals and technicians. Our goal is to make professional AV topics easier to understand through practical tutorials, useful examples and simple explanations in Hindi and English.
+</p>
+
+<a class="btn youtube" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub" target="_blank" rel="noopener">
+▶ Explore our YouTube content
+</a>
+
+</div>
+
+<div class="feature-visual">
+<div class="play">▶</div>
+</div>
+
+</div>
+
+<div style="margin-top:35px" id="contact">
+
+<div class="section-head">
+<div class="kicker">Get in touch</div>
+<h2>About & Contact</h2>
+<p>Have a question about professional AV technology or want to learn something new? Connect with AV Solutions Hub.</p>
+</div>
+
+<div class="contact-box">
+<h3>Let's connect!</h3>
+<p>Explore our tutorials and follow AV Solutions Hub for more professional AV learning content.</p>
+<a class="btn primary" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub" target="_blank" rel="noopener">
+Visit YouTube ↗
+</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FINAL CTA -->
+
+<section id="start">
+
+<div class="wrap">
+
+<div class="cta">
+
+<div>
+<h2>Ready to level up your AV skills?</h2>
+<p>Explore tutorials and keep learning with AV Solutions Hub.</p>
+</div>
+
+<a class="btn youtube" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub" target="_blank" rel="noopener">
+▶ Explore YouTube
+</a>
+
+</div>
+</div>
+</section>
+
+<div class="wrap">
+<div class="no-results" id="noResults">
+No matching content found. Try another AV keyword.
+</div>
+</div>
+
 </main>
-<footer><div class="wrap foot"><span>© <span id="year"></span> AV Solutions Hub. All rights reserved.</span><span>Learn • Connect • Troubleshoot</span></div></footer>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="wrap foot">
+
+<span>© <span id="year"></span> AV Solutions Hub. All rights reserved.</span>
+
+<span>Learn • Connect • Troubleshoot</span>
+
+</div>
+</footer>
+
 <script>
-  const menu = document.getElementById('menu');
-  const links = document.getElementById('navlinks');
-  menu.addEventListener('click', () => links.classList.toggle('show'));
-  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('show')));
-  document.getElementById('year').textContent = new Date().getFullYear();
+
+// MOBILE NAVIGATION
+
+const menu = document.getElementById('menu');
+const links = document.getElementById('navlinks');
+
+menu.addEventListener('click', () => {
+  links.classList.toggle('show');
+});
+
+// CLOSE MENU AFTER CLICK
+
+links.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    links.classList.remove('show');
+  });
+});
+
+// AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+// WEBSITE SEARCH
+
+const searchInput = document.getElementById('siteSearch');
+const clearButton = document.getElementById('clearSearch');
+const cards = document.querySelectorAll('[data-search]');
+const noResults = document.getElementById('noResults');
+
+function searchWebsite() {
+
+  const query = searchInput.value.toLowerCase().trim();
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+
+    const keywords = card.dataset.search.toLowerCase();
+    const content = card.innerText.toLowerCase();
+
+    const matches =
+      !query ||
+      keywords.includes(query) ||
+      content.includes(query);
+
+    card.style.display = matches ? '' : 'none';
+
+    if (matches) {
+      visibleCount++;
+    }
+
+  });
+
+  noResults.style.display =
+    query && visibleCount === 0 ? 'block' : 'none';
+
+}
+
+searchInput.addEventListener('input', searchWebsite);
+
+// CLEAR SEARCH
+
+clearButton.addEventListener('click', () => {
+
+  searchInput.value = '';
+
+  searchWebsite();
+
+  searchInput.focus();
+
+});
+
 </script>
+
 </body>
 </html>
