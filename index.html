@@ -5,28 +5,41 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="AV Solutions Hub - Learn professional AV technology, troubleshooting, tutorials, DSP, video conferencing and collaboration systems.">
+<title>AV Solutions Hub | Professional AV Technology & Learning</title>
 
-<meta name="theme-color" content="#F8FAFC">
+<meta name="description" content="AV Solutions Hub - Professional AV technology library, troubleshooting guides, tutorials, signal flow diagrams, equipment knowledge and AV learning resources.">
 
-<title>AV Solutions Hub | Professional AV Learning</title>
+<meta name="keywords" content="Professional AV, AV Solutions Hub, AV Engineer, Crestron, Poly, Biamp, Kramer, Lumens, AV Troubleshooting, DSP, AV over IP">
+
+<meta name="theme-color" content="#ffffff">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 
+/* =====================================
+   1. GLOBAL DESIGN
+===================================== */
+
 :root {
+  --blue:#2563EB;
+  --blue-dark:#1D4ED8;
+  --navy:#172554;
+  --orange:#F97316;
+  --red:#DC2626;
+  --green:#059669;
+  --purple:#7C3AED;
+
   --bg:#F8FAFC;
   --white:#FFFFFF;
   --text:#172033;
   --muted:#64748B;
-  --blue:#2563EB;
-  --blue-light:#EFF6FF;
-  --orange:#F97316;
-  --red:#FEE2E2;
   --border:#E2E8F0;
+
+  --shadow:0 5px 20px rgba(15,23,42,.055);
 }
 
 * {
@@ -35,14 +48,14 @@
 
 html {
   scroll-behavior:smooth;
-  scroll-padding-top:130px;
+  scroll-padding-top:145px;
 }
 
 body {
   margin:0;
+  font-family:'Poppins',sans-serif;
   background:var(--bg);
   color:var(--text);
-  font-family:'Poppins',sans-serif;
   line-height:1.7;
 }
 
@@ -51,24 +64,66 @@ a {
   text-decoration:none;
 }
 
+button,input {
+  font-family:inherit;
+}
+
 .wrap {
-  width:min(1160px,calc(100% - 40px));
+  width:min(1180px,calc(100% - 40px));
   margin:auto;
 }
 
-/* HEADER */
+section {
+  padding:75px 0;
+}
+
+.section-head {
+  max-width:740px;
+  margin-bottom:32px;
+}
+
+.kicker {
+  color:var(--blue);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+
+.section-head h2 {
+  font-size:clamp(27px,4vw,39px);
+  line-height:1.3;
+  margin:8px 0;
+  letter-spacing:-.7px;
+}
+
+.section-head p {
+  color:var(--muted);
+  font-size:14px;
+  margin:0;
+}
+
+.section-note {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:12px;
+}
+
+/* =====================================
+   2. HEADER AND NAVIGATION
+===================================== */
 
 header {
   position:sticky;
   top:0;
   z-index:100;
   background:rgba(255,255,255,.97);
-  backdrop-filter:blur(12px);
+  backdrop-filter:blur(14px);
   border-bottom:1px solid var(--border);
 }
 
 .nav-container {
-  min-height:100px;
+  min-height:95px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -79,16 +134,16 @@ header {
 .brand {
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:11px;
+  font-size:15px;
   font-weight:800;
-  font-size:17px;
-  color:#172033;
   white-space:nowrap;
+  color:var(--navy);
 }
 
 .logo {
-  width:70px;
-  height:70px;
+  width:66px;
+  height:66px;
   object-fit:cover;
   border-radius:50%;
   flex-shrink:0;
@@ -99,49 +154,49 @@ header {
   flex-direction:column;
   align-items:flex-end;
   gap:10px;
+  min-width:0;
 }
 
 .search-area {
   display:flex;
-  align-items:center;
   gap:8px;
+  align-items:center;
 }
 
 .search-box {
+  width:310px;
   display:flex;
   align-items:center;
   gap:9px;
-  width:300px;
   background:#F1F5F9;
   border:1px solid #CBD5E1;
   border-radius:9px;
   padding:8px 12px;
 }
 
+.search-icon {
+  font-size:19px;
+  color:var(--blue);
+}
+
 .search-box input {
   width:100%;
+  min-width:0;
   border:none;
   outline:none;
   background:transparent;
-  color:var(--text);
-  font-family:inherit;
   font-size:12px;
-}
-
-.search-icon {
-  color:var(--blue);
-  font-size:19px;
+  color:var(--text);
 }
 
 .clear-btn {
+  border:0;
+  border-radius:8px;
+  padding:9px 13px;
   background:#E2E8F0;
   color:#334155;
-  border:none;
-  border-radius:7px;
-  padding:8px 12px;
-  font-family:inherit;
   font-size:11px;
-  font-weight:600;
+  font-weight:700;
   cursor:pointer;
 }
 
@@ -151,16 +206,14 @@ header {
 
 .navlinks {
   display:flex;
+  gap:16px;
   align-items:center;
-  justify-content:flex-end;
-  gap:19px;
 }
 
 .navlinks a {
-  font-size:12px;
-  font-weight:600;
   color:#475569;
-  transition:.2s;
+  font-size:11px;
+  font-weight:600;
   white-space:nowrap;
 }
 
@@ -170,69 +223,30 @@ header {
 
 .menu {
   display:none;
-  background:var(--blue-light);
+  padding:8px 12px;
   border:1px solid var(--border);
-  color:var(--blue);
-  padding:9px 13px;
   border-radius:8px;
-  font-size:20px;
+  background:var(--blue-light,#EFF6FF);
+  color:var(--blue);
+  font-size:21px;
   cursor:pointer;
 }
 
-/* HERO */
-
-.hero {
-  padding:85px 0 75px;
-  background:linear-gradient(120deg,#EFF6FF,#F8FAFC 65%,#ECFEFF);
-  position:relative;
-  overflow:hidden;
-}
-
-.eyebrow {
-  color:var(--blue);
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:1.4px;
-  text-transform:uppercase;
-}
-
-h1 {
-  font-size:clamp(38px,6vw,68px);
-  line-height:1.18;
-  letter-spacing:-2px;
-  max-width:800px;
-  margin:18px 0;
-}
-
-.gradient {
-  background:linear-gradient(90deg,#2563EB,#0891B2);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-
-.hero p {
-  max-width:680px;
-  color:var(--muted);
-  font-size:16px;
-  margin-bottom:28px;
-}
-
-.actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:13px;
-}
+/* =====================================
+   3. BUTTONS
+===================================== */
 
 .btn {
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:9px;
-  padding:12px 19px;
+  gap:8px;
+  border:1px solid transparent;
   border-radius:9px;
-  font-size:13px;
+  padding:11px 17px;
+  font-size:12px;
   font-weight:700;
+  cursor:pointer;
   transition:.2s;
 }
 
@@ -240,137 +254,175 @@ h1 {
   transform:translateY(-3px);
 }
 
-.btn.primary {
+.btn-blue {
   background:var(--blue);
   color:white;
 }
 
-.btn.secondary {
+.btn-blue:hover {
+  background:var(--blue-dark);
+}
+
+.btn-light {
   background:white;
   color:var(--blue);
-  border:1px solid #CBD5E1;
+  border-color:var(--border);
 }
 
-/* YOUTUBE BUTTON */
-
-.btn.youtube {
+.btn-youtube {
   background:#FEE2E2;
   color:#DC2626;
-  border:1px solid #FECACA;
+  border-color:#FECACA;
 }
 
-.btn.youtube:hover {
+.btn-youtube:hover {
   background:#FECACA;
 }
 
-.youtube-icon {
-  font-size:19px;
+/* =====================================
+   4. HERO
+===================================== */
+
+.hero {
+  background:linear-gradient(120deg,#EFF6FF,#F8FAFC 60%,#ECFEFF);
+  padding:90px 0 75px;
+  overflow:hidden;
 }
 
-.stats {
+.hero-content {
+  max-width:780px;
+}
+
+.eyebrow {
+  display:inline-block;
+  padding:6px 12px;
+  border-radius:30px;
+  background:#DBEAFE;
+  color:#1D4ED8;
+  font-size:11px;
+  font-weight:700;
+}
+
+.hero h1 {
+  font-size:clamp(39px,6vw,67px);
+  line-height:1.17;
+  letter-spacing:-2px;
+  margin:20px 0;
+}
+
+.gradient {
+  background:linear-gradient(90deg,#2563EB,#0891B2);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p {
+  color:var(--muted);
+  font-size:15px;
+  max-width:690px;
+}
+
+.hero-actions {
   display:flex;
   flex-wrap:wrap;
-  gap:40px;
-  margin-top:45px;
+  gap:12px;
+  margin-top:25px;
+}
+
+.hero-stats {
+  display:flex;
+  gap:42px;
+  flex-wrap:wrap;
+  margin-top:42px;
 }
 
 .stat strong {
   display:block;
-  font-size:20px;
-  color:var(--text);
+  font-size:19px;
 }
 
 .stat span {
-  font-size:11px;
   color:var(--muted);
-}
-
-/* COMMON SECTIONS */
-
-section {
-  padding:70px 0;
-}
-
-.section-head {
-  max-width:700px;
-  margin-bottom:30px;
-}
-
-.kicker {
   font-size:11px;
-  color:var(--blue);
-  font-weight:800;
-  letter-spacing:1.4px;
-  text-transform:uppercase;
 }
 
-.section-head h2 {
-  font-size:clamp(27px,4vw,39px);
-  line-height:1.3;
-  margin:9px 0;
-}
-
-.section-head p {
-  color:var(--muted);
-  font-size:14px;
-  margin:0;
-}
-
-/* CARDS */
+/* =====================================
+   5. CARDS AND GRIDS
+===================================== */
 
 .grid {
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:18px;
 }
 
 .card {
   background:white;
   border:1px solid var(--border);
-  border-radius:14px;
+  border-radius:15px;
   padding:23px;
-  min-height:190px;
-  box-shadow:0 4px 15px rgba(15,23,42,.035);
+  box-shadow:var(--shadow);
   transition:.25s;
+  min-width:0;
 }
 
 .card:hover {
-  transform:translateY(-5px);
-  box-shadow:0 10px 25px rgba(15,23,42,.08);
+  transform:translateY(-4px);
   border-color:#93C5FD;
+  box-shadow:0 12px 28px rgba(15,23,42,.09);
 }
 
-.card .icon {
-  width:45px;
-  height:45px;
-  border-radius:11px;
+.card-icon {
   display:grid;
   place-items:center;
-  background:var(--blue-light);
-  font-size:22px;
-  margin-bottom:15px;
+  width:46px;
+  height:46px;
+  border-radius:12px;
+  background:#EFF6FF;
+  font-size:23px;
+  margin-bottom:14px;
 }
 
 .card h3 {
   font-size:16px;
-  margin:0 0 7px;
+  line-height:1.5;
+  margin:0 0 8px;
 }
 
 .card p {
   font-size:12px;
   color:var(--muted);
-  margin:0 0 13px;
+  margin:0 0 14px;
 }
 
 .card-link {
+  display:inline-block;
   color:var(--blue);
   font-size:12px;
   font-weight:700;
 }
 
-/* DIFFERENT SECTION BACKGROUNDS */
+.card-link:hover {
+  text-decoration:underline;
+}
 
-#topics {
+.tag {
+  display:inline-block;
+  border-radius:5px;
+  padding:4px 8px;
+  background:#DBEAFE;
+  color:#1D4ED8;
+  font-size:10px;
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+/* =====================================
+   6. SECTION BACKGROUNDS
+===================================== */
+
+#categories {
   background:#FFFFFF;
 }
 
@@ -386,77 +438,354 @@ section {
   background:#F0FDFA;
 }
 
+#signal-flow {
+  background:#F1F5F9;
+}
+
+#manufacturers {
+  background:#FFFFFF;
+}
+
 #blog {
   background:#F5F3FF;
+}
+
+#glossary {
+  background:#ECFEFF;
+}
+
+#roadmap {
+  background:#FFFFFF;
+}
+
+#downloads {
+  background:#FFF7ED;
+}
+
+#faq {
+  background:#F8FAFC;
 }
 
 #about {
   background:#FFFFFF;
 }
 
-/* FEATURE */
+/* =====================================
+   7. FILTER BUTTONS
+===================================== */
 
-.feature {
+.filters {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:23px;
+}
+
+.filter-btn {
+  border:1px solid #CBD5E1;
+  background:white;
+  color:#475569;
+  border-radius:25px;
+  padding:8px 14px;
+  font-size:11px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background:var(--blue);
+  color:white;
+  border-color:var(--blue);
+}
+
+/* =====================================
+   8. TROUBLESHOOTING
+===================================== */
+
+.problem-card {
+  border-left:4px solid var(--orange);
+}
+
+.problem-card .card-icon {
+  background:#FFEDD5;
+}
+
+/* =====================================
+   9. SIGNAL FLOW
+===================================== */
+
+.flow-panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
+}
+
+.flow-panel h3 {
+  font-size:17px;
+  margin:0 0 18px;
+}
+
+.flow-line {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.flow-node {
+  background:#EFF6FF;
+  border:1px solid #BFDBFE;
+  border-radius:10px;
+  padding:12px 15px;
+  text-align:center;
+  font-size:11px;
+  font-weight:700;
+  min-width:115px;
+}
+
+.flow-node.audio {
+  background:#ECFDF5;
+  border-color:#A7F3D0;
+}
+
+.flow-node.video {
+  background:#F5F3FF;
+  border-color:#DDD6FE;
+}
+
+.flow-arrow {
+  color:var(--blue);
+  font-size:20px;
+  font-weight:800;
+}
+
+/* =====================================
+   10. MANUFACTURERS
+===================================== */
+
+.brand-card {
+  text-align:center;
+  padding:21px;
+}
+
+.brand-card h3 {
+  color:var(--navy);
+}
+
+.brand-card p {
+  font-size:11px;
+}
+
+.brand-letter {
+  width:55px;
+  height:55px;
+  display:grid;
+  place-items:center;
+  margin:0 auto 12px;
+  background:#EFF6FF;
+  border-radius:50%;
+  color:var(--blue);
+  font-size:17px;
+  font-weight:800;
+}
+
+/* =====================================
+   11. GLOSSARY
+===================================== */
+
+.glossary-list {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.glossary-item {
+  background:white;
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:10px;
+}
+
+.glossary-item strong {
+  color:var(--blue);
+  font-size:14px;
+}
+
+.glossary-item p {
+  color:var(--muted);
+  font-size:12px;
+  margin:4px 0 0;
+}
+
+/* =====================================
+   12. LEARNING ROADMAP
+===================================== */
+
+.roadmap {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.roadmap-item {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:20px;
+}
+
+.roadmap-number {
+  color:var(--blue);
+  font-size:25px;
+  font-weight:800;
+}
+
+.roadmap-item h3 {
+  font-size:15px;
+}
+
+.roadmap-item p {
+  font-size:11px;
+  color:var(--muted);
+}
+
+/* =====================================
+   13. DOWNLOAD CHECKLIST
+===================================== */
+
+.download-panel {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  background:white;
+  border:1px solid #FED7AA;
+  border-radius:15px;
+  padding:25px;
+}
+
+/* =====================================
+   14. FAQ
+===================================== */
+
+.faq-item {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin-bottom:11px;
+  overflow:hidden;
+}
+
+.faq-question {
+  width:100%;
+  text-align:left;
+  background:white;
+  border:0;
+  padding:17px;
+  color:var(--text);
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.faq-answer {
+  display:none;
+  padding:0 17px 17px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.faq-item.open .faq-answer {
+  display:block;
+}
+
+/* =====================================
+   15. ABOUT AND CONTACT
+===================================== */
+
+.about-panel {
   display:grid;
   grid-template-columns:1.1fr .9fr;
-  gap:35px;
   align-items:center;
+  gap:30px;
   background:#EFF6FF;
   border:1px solid #DBEAFE;
-  border-radius:20px;
+  border-radius:19px;
   padding:32px;
 }
 
-.feature h2 {
-  font-size:30px;
-  line-height:1.3;
-  margin:10px 0;
+.about-panel h2 {
+  font-size:29px;
+  line-height:1.35;
 }
 
-.feature p {
+.about-panel p {
   color:var(--muted);
   font-size:13px;
 }
 
-.feature-visual {
-  min-height:240px;
-  border-radius:15px;
-  background:linear-gradient(135deg,#DBEAFE,#CFFAFE);
+.about-visual {
+  min-height:220px;
   display:grid;
   place-items:center;
+  background:linear-gradient(135deg,#DBEAFE,#CCFBF1);
+  border-radius:14px;
+  font-size:65px;
 }
 
-.play {
-  width:75px;
-  height:75px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:#DC2626;
-  color:white;
-  font-size:26px;
+.contact-panel {
+  margin-top:30px;
+  background:white;
+  border:1px solid var(--border);
+  padding:25px;
+  border-radius:14px;
 }
 
-/* BLOG */
-
-.blog-tag {
-  display:inline-block;
-  background:#EDE9FE;
-  color:#6D28D9;
-  font-size:10px;
-  font-weight:700;
-  padding:4px 9px;
-  border-radius:5px;
-  margin-bottom:12px;
+.contact-panel p {
+  color:var(--muted);
+  font-size:13px;
 }
 
-/* CTA */
+/* =====================================
+   16. SEARCH RESULTS
+===================================== */
+
+.search-status {
+  display:none;
+  background:white;
+  border:1px solid #BFDBFE;
+  padding:13px 16px;
+  border-radius:9px;
+  margin:0 0 20px;
+  color:#1D4ED8;
+  font-size:12px;
+}
+
+.no-results {
+  display:none;
+  background:white;
+  border:1px solid var(--border);
+  padding:25px;
+  border-radius:12px;
+  color:var(--muted);
+  text-align:center;
+  font-size:13px;
+}
+
+/* =====================================
+   17. CTA AND FOOTER
+===================================== */
 
 .cta {
   background:linear-gradient(110deg,#DBEAFE,#CCFBF1);
   border:1px solid #BFDBFE;
-  border-radius:18px;
-  padding:35px;
+  border-radius:17px;
+  padding:32px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -464,104 +793,78 @@ section {
 }
 
 .cta h2 {
-  margin:0 0 7px;
-  font-size:26px;
+  margin:0 0 6px;
+  font-size:25px;
 }
 
 .cta p {
-  color:var(--muted);
-  font-size:13px;
   margin:0;
-}
-
-/* CONTACT */
-
-.contact-box {
-  background:#F8FAFC;
-  border:1px solid var(--border);
-  padding:25px;
-  border-radius:14px;
-}
-
-.contact-box p {
+  font-size:13px;
   color:var(--muted);
-  font-size:13px;
 }
-
-/* SEARCH RESULTS */
-
-.no-results {
-  display:none;
-  padding:20px;
-  margin-top:20px;
-  background:white;
-  border:1px solid var(--border);
-  border-radius:10px;
-  color:#64748B;
-  text-align:center;
-  font-size:13px;
-}
-
-.search-highlight {
-  outline:2px solid var(--blue);
-}
-
-/* FOOTER */
 
 footer {
-  padding:28px 0;
   background:#172033;
   color:#CBD5E1;
+  padding:30px 0;
   font-size:11px;
 }
 
-.foot {
+.footer-content {
   display:flex;
   justify-content:space-between;
+  flex-wrap:wrap;
+  gap:18px;
+}
+
+.footer-links {
+  display:flex;
   gap:15px;
   flex-wrap:wrap;
 }
 
-/* MOBILE RESPONSIVE */
+.footer-links a:hover {
+  color:white;
+}
 
-@media(max-width:900px) {
+/* =====================================
+   18. RESPONSIVE DESIGN
+===================================== */
+
+@media(max-width:1000px) {
 
   .nav-container {
     align-items:flex-start;
   }
 
-  .nav-right {
-    width:100%;
-  }
-
   .navlinks {
-    gap:12px;
+    gap:10px;
   }
 
   .navlinks a {
-    font-size:11px;
+    font-size:10px;
   }
 
   .search-box {
-    width:250px;
+    width:270px;
   }
 
 }
 
-@media(max-width:700px) {
+@media(max-width:760px) {
 
   .nav-container {
     flex-wrap:wrap;
     align-items:center;
   }
 
-  .brand {
-    font-size:13px;
+  .logo {
+    width:52px;
+    height:52px;
   }
 
-  .logo {
-    width:55px;
-    height:55px;
+  .brand {
+    font-size:12px;
   }
 
   .menu {
@@ -578,40 +881,43 @@ footer {
   }
 
   .search-box {
-    flex:1;
     width:auto;
+    flex:1;
   }
 
   .navlinks {
     display:none;
     flex-direction:column;
     align-items:flex-start;
-    background:#FFFFFF;
-    padding:15px;
+    background:white;
     border:1px solid var(--border);
     border-radius:10px;
+    padding:15px;
   }
 
   .navlinks.show {
     display:flex;
   }
 
+  .navlinks a {
+    font-size:12px;
+  }
+
   .grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .roadmap {
     grid-template-columns:repeat(2,1fr);
   }
 
-  .feature {
+  .about-panel {
     grid-template-columns:1fr;
-  }
-
-  .cta {
-    flex-direction:column;
-    align-items:flex-start;
   }
 
 }
 
-@media(max-width:480px) {
+@media(max-width:500px) {
 
   .wrap {
     width:calc(100% - 30px);
@@ -621,32 +927,58 @@ footer {
     padding:60px 0;
   }
 
-  h1 {
+  .hero h1 {
     letter-spacing:-1px;
   }
 
-  .grid {
+  .grid,
+  .glossary-list,
+  .roadmap {
     grid-template-columns:1fr;
   }
 
-  .stats {
+  .hero-stats {
     gap:20px;
   }
 
-  .feature {
+  .cta,
+  .download-panel {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .about-panel {
     padding:22px;
   }
 
-  .cta {
-    padding:23px;
+  .flow-panel {
+    padding:15px;
   }
 
+  .flow-node {
+    min-width:100px;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto;
+  }
+
+  *,*::before,*::after {
+    transition:none !important;
+  }
 }
 
 </style>
 </head>
 
 <body>
+
+<!-- =====================================
+     HEADER
+===================================== -->
 
 <header>
 <div class="wrap">
@@ -660,13 +992,11 @@ footer {
 
 <div class="nav-right">
 
-<!-- SEARCH BAR -->
-
 <div class="search-area">
 
 <div class="search-box">
 <span class="search-icon">⌕</span>
-<input type="search" id="siteSearch" placeholder="Search AV Solutions Hub..." aria-label="Search AV Solutions Hub">
+<input id="siteSearch" type="search" placeholder="Search AV Solutions Hub..." aria-label="Search website">
 </div>
 
 <button class="clear-btn" id="clearSearch" type="button">
@@ -675,21 +1005,17 @@ Clear
 
 </div>
 
-<!-- TOP NAVIGATION -->
-
 <div class="navlinks" id="navlinks">
-
 <a href="#library">AV Library</a>
 <a href="#troubleshooting">Troubleshooting</a>
 <a href="#tutorials">Tutorials</a>
 <a href="#blog">Blog</a>
 <a href="#about">About & Contact</a>
-
 </div>
 
 </div>
 
-<button class="menu" id="menu" aria-label="Toggle navigation">
+<button class="menu" id="menu" type="button" aria-label="Toggle navigation">
 ☰
 </button>
 
@@ -699,331 +1025,850 @@ Clear
 
 <main>
 
-<!-- HOME -->
+<!-- =====================================
+     HOME
+===================================== -->
 
 <section class="hero" id="home">
 
 <div class="wrap">
 
-<div class="eyebrow">● Professional AV made practical</div>
+<div class="hero-content">
+
+<span class="eyebrow">Professional AV Technology & Learning Platform</span>
 
 <h1>
 Understand AV.<br>
-<span class="gradient">Build confidence.</span>
+<span class="gradient">Build Confidence.</span>
 </h1>
 
 <p>
-Learn professional audio visual technology through clear, practical tutorials. From meeting-room systems to signal flow and troubleshooting — grow your AV skills one concept at a time.
+Your practical knowledge platform for professional Audio Visual technology. Learn AV equipment, video conferencing, DSP, signal flow, connectivity, AV over IP and systematic troubleshooting.
 </p>
 
-<div class="actions">
+<div class="hero-actions">
 
-<a class="btn youtube" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub" target="_blank" rel="noopener">
-<span class="youtube-icon">▶</span>
-Explore YouTube
+<a class="btn btn-youtube" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub" target="_blank" rel="noopener">
+▶ Explore YouTube
 </a>
 
-<a class="btn secondary" href="#library">
+<a class="btn btn-blue" href="#library">
 Explore AV Library →
 </a>
 
+<a class="btn btn-light" href="#roadmap">
+Start Learning
+</a>
+
 </div>
 
-<div class="stats">
+<div class="hero-stats">
 
 <div class="stat">
-<strong>Practical</strong>
-<span>Real-world AV concepts</span>
+<strong>AV Knowledge</strong>
+<span>Professional technology</span>
 </div>
 
 <div class="stat">
-<strong>Easy to follow</strong>
-<span>Simple explanations</span>
+<strong>Practical Guides</strong>
+<span>Real-world troubleshooting</span>
 </div>
 
 <div class="stat">
 <strong>Hindi + English</strong>
-<span>Accessible learning</span>
+<span>Simple learning</span>
 </div>
 
+</div>
 </div>
 </div>
 </section>
 
-<!-- AV TOPICS -->
+<!-- =====================================
+     CATEGORIES
+===================================== -->
 
-<section id="topics">
+<section id="categories">
 
 <div class="wrap">
 
 <div class="section-head">
-<div class="kicker">Explore the technology</div>
-<h2>Build your professional AV knowledge</h2>
-<p>Explore the core technologies used in modern meeting rooms, collaboration spaces and integrated AV environments.</p>
+<div class="kicker">Explore AV Technology</div>
+<h2>Professional AV Learning Categories</h2>
+<p>Explore important technologies used in modern meeting rooms and integrated AV environments.</p>
 </div>
 
 <div class="grid">
 
-<article class="card" data-search="microphones audio microphone pickup patterns gain">
-<div class="icon">🎙️</div>
-<h3>Microphones & Audio</h3>
-<p>Understand microphone types, pickup patterns, gain structure and clear speech capture.</p>
-<a href="#library" class="card-link">Explore →</a>
+<article class="card" data-search="audio microphone ceiling microphone dsp speakers amplifier">
+<div class="card-icon">🎙️</div>
+<h3>Audio Technology</h3>
+<p>Microphones, speakers, amplifiers, audio processors and sound systems.</p>
+<a class="card-link" href="#library">Explore Audio →</a>
 </article>
 
-<article class="card" data-search="dsp signal flow audio processing tesira biamp">
-<div class="icon">🎚️</div>
-<h3>DSP & Signal Flow</h3>
-<p>Learn how audio signals move through a system and how DSP processing supports great sound.</p>
-<a href="#library" class="card-link">Explore →</a>
-</article>
-
-<article class="card" data-search="speakers amplifiers audio coverage">
-<div class="icon">🔊</div>
-<h3>Speakers & Amplifiers</h3>
-<p>Explore speaker systems, amplification basics and practical audio connections.</p>
-<a href="#library" class="card-link">Explore →</a>
-</article>
-
-<article class="card" data-search="video conferencing teams rooms cameras codec displays">
-<div class="icon">📹</div>
+<article class="card" data-search="video conferencing teams rooms poly logitech camera">
+<div class="card-icon">📹</div>
 <h3>Video Conferencing</h3>
-<p>Get familiar with room systems, cameras, codecs and meeting-room workflows.</p>
-<a href="#library" class="card-link">Explore →</a>
+<p>Microsoft Teams Rooms, Poly, Logitech, cameras and room systems.</p>
+<a class="card-link" href="#library">Explore Video →</a>
 </article>
 
-<article class="card" data-search="hdmi usb c connectivity switching extenders">
-<div class="icon">🔌</div>
+<article class="card" data-search="av over ip network crestron nvx video distribution">
+<div class="card-icon">🌐</div>
+<h3>AV over IP</h3>
+<p>Network-based AV distribution, encoders, decoders and infrastructure.</p>
+<a class="card-link" href="#signal-flow">Explore AV over IP →</a>
+</article>
+
+<article class="card" data-search="control systems automation crestron control processor">
+<div class="card-icon">🎛️</div>
+<h3>Control Systems</h3>
+<p>Room automation, control processors, touch panels and system integration.</p>
+<a class="card-link" href="#library">Explore Control →</a>
+</article>
+
+<article class="card" data-search="hdmi usb c switching extender connectivity">
+<div class="card-icon">🔌</div>
 <h3>Connectivity & Switching</h3>
-<p>Understand HDMI, USB-C, extenders, switchers and content-sharing setups.</p>
-<a href="#library" class="card-link">Explore →</a>
+<p>HDMI, USB-C, extenders, switchers, cables and interfaces.</p>
+<a class="card-link" href="#library">Explore Connectivity →</a>
 </article>
 
-<article class="card" data-search="troubleshooting installation support">
-<div class="icon">🛠️</div>
-<h3>AV Troubleshooting</h3>
-<p>Develop a structured approach to diagnosing common AV installation and support issues.</p>
-<a href="#troubleshooting" class="card-link">Explore →</a>
+<article class="card" data-search="display projector led screen video wall">
+<div class="card-icon">🖥️</div>
+<h3>Displays & Projection</h3>
+<p>Professional displays, projectors, video walls and interactive screens.</p>
+<a class="card-link" href="#library">Explore Displays →</a>
 </article>
 
 </div>
 </div>
 </section>
 
-<!-- AV LIBRARY -->
+<!-- =====================================
+     AV LIBRARY
+===================================== -->
 
 <section id="library">
 
 <div class="wrap">
 
 <div class="section-head">
-<div class="kicker">Knowledge centre</div>
+<div class="kicker">Technical Knowledge Centre</div>
 <h2>AV Technology Library</h2>
-<p>Explore professional AV equipment, technology concepts, terminology and practical learning resources.</p>
+<p>Learn about professional AV equipment, product functions, technical specifications and installation concepts.</p>
 </div>
 
-<div class="grid">
+<div class="filters" id="libraryFilters">
 
-<article class="card" data-search="av equipment product specifications user manuals">
-<div class="icon">📚</div>
-<h3>AV Equipment Knowledge</h3>
-<p>Learn about AV devices, their functions, specifications and applications.</p>
-<a href="#topics" class="card-link">Explore equipment →</a>
+<button class="filter-btn active" data-filter="all">All Topics</button>
+<button class="filter-btn" data-filter="audio">Audio</button>
+<button class="filter-btn" data-filter="video">Video</button>
+<button class="filter-btn" data-filter="network">Networking</button>
+<button class="filter-btn" data-filter="control">Control</button>
+<button class="filter-btn" data-filter="connectivity">Connectivity</button>
+
+</div>
+
+<div class="grid" id="libraryGrid">
+
+<article class="card" data-category="audio" data-search="microphone ceiling microphone wireless microphone audio pickup pattern">
+<div class="card-icon">🎤</div>
+<h3>Microphones</h3>
+<p>Microphone types, ceiling microphones, wireless microphones, pickup patterns and connections.</p>
+<a class="card-link" href="#glossary">Learn terminology →</a>
 </article>
 
-<article class="card" data-search="av connections cables hdmi usb ethernet">
-<div class="icon">🔗</div>
-<h3>Connections & Cables</h3>
-<p>Understand HDMI, USB, Ethernet, audio connectors and signal transmission.</p>
-<a href="#topics" class="card-link">Learn connections →</a>
+<article class="card" data-category="audio" data-search="dsp digital signal processor biamp tesira forte audio">
+<div class="card-icon">🎚️</div>
+<h3>Digital Signal Processing</h3>
+<p>DSP fundamentals, gain, EQ, AEC, noise reduction, routing and audio processing.</p>
+<a class="card-link" href="#signal-flow">Explore signal flow →</a>
 </article>
 
-<article class="card" data-search="av terminology glossary technical terms">
-<div class="icon">📖</div>
-<h3>AV Terminology</h3>
-<p>Build your knowledge of important professional AV technical terms.</p>
-<a href="#topics" class="card-link">Learn terminology →</a>
+<article class="card" data-category="audio" data-search="speakers amplifier audio loudspeaker">
+<div class="card-icon">🔊</div>
+<h3>Speakers & Amplifiers</h3>
+<p>Speaker types, amplifier basics, impedance, coverage and audio connections.</p>
+<a class="card-link" href="#glossary">Learn terminology →</a>
+</article>
+
+<article class="card" data-category="video" data-search="poly studio g62 teams rooms codec conferencing">
+<div class="card-icon">📹</div>
+<h3>Video Conferencing Systems</h3>
+<p>Room systems, codecs, Microsoft Teams Rooms, cameras and conferencing workflows.</p>
+<a class="card-link" href="#tutorials">Watch tutorials →</a>
+</article>
+
+<article class="card" data-category="video" data-search="lumens ptz camera auto tracking camera">
+<div class="card-icon">📷</div>
+<h3>PTZ Cameras</h3>
+<p>Camera installation, presets, tracking, control protocols and video outputs.</p>
+<a class="card-link" href="#tutorials">Watch tutorials →</a>
+</article>
+
+<article class="card" data-category="connectivity" data-search="hdmi usb c usb extender switcher">
+<div class="card-icon">🔗</div>
+<h3>AV Connectivity</h3>
+<p>HDMI, USB, USB-C, extenders, signal transmission and switching.</p>
+<a class="card-link" href="#glossary">Learn terminology →</a>
+</article>
+
+<article class="card" data-category="network" data-search="av over ip ethernet switch network">
+<div class="card-icon">🌐</div>
+<h3>AV Networking</h3>
+<p>IP addressing, network switches, VLAN, bandwidth, multicast and AV over IP.</p>
+<a class="card-link" href="#signal-flow">Explore diagrams →</a>
+</article>
+
+<article class="card" data-category="control" data-search="crestron control system touch panel automation">
+<div class="card-icon">🎛️</div>
+<h3>Control & Automation</h3>
+<p>Control processors, touch panels, room automation and integration concepts.</p>
+<a class="card-link" href="#manufacturers">Explore manufacturers →</a>
+</article>
+
+<article class="card" data-category="video" data-search="display projector video wall interactive display">
+<div class="card-icon">📺</div>
+<h3>Displays & Projectors</h3>
+<p>Display technologies, projectors, resolution, EDID and video wall systems.</p>
+<a class="card-link" href="#glossary">Learn terminology →</a>
 </article>
 
 </div>
 </div>
 </section>
 
-<!-- TROUBLESHOOTING -->
+<!-- =====================================
+     TROUBLESHOOTING
+===================================== -->
 
 <section id="troubleshooting">
 
 <div class="wrap">
 
 <div class="section-head">
-<div class="kicker">Technical support</div>
+<div class="kicker">Technical Support Centre</div>
 <h2>AV Troubleshooting Guides</h2>
-<p>Learn systematic troubleshooting methods for common professional AV problems.</p>
+<p>Understand the symptoms, check possible causes and follow a structured troubleshooting approach.</p>
 </div>
 
 <div class="grid">
 
-<article class="card" data-search="no audio microphone speaker sound troubleshooting">
-<div class="icon">🔇</div>
-<h3>No Audio Issues</h3>
-<p>Understand microphone, speaker, DSP and audio signal troubleshooting.</p>
-<a href="#tutorials" class="card-link">Learn more →</a>
+<article class="card problem-card" data-search="no audio microphone speaker no sound dsp troubleshooting">
+<div class="card-icon">🔇</div>
+<h3>No Audio / No Sound</h3>
+<p>Check source, microphone, DSP routing, amplifier, speaker connections and mute status.</p>
+<a class="card-link" href="#downloads">Open checklist →</a>
 </article>
 
-<article class="card" data-search="video display hdmi no signal screen troubleshooting">
-<div class="icon">🖥️</div>
-<h3>Display & Video Issues</h3>
-<p>Diagnose no-signal conditions, display problems and HDMI connectivity.</p>
-<a href="#tutorials" class="card-link">Learn more →</a>
+<article class="card problem-card" data-search="no display hdmi no signal video black screen">
+<div class="card-icon">🖥️</div>
+<h3>No Display / No Signal</h3>
+<p>Verify input selection, cable connections, resolution, EDID and signal path.</p>
+<a class="card-link" href="#downloads">Open checklist →</a>
 </article>
 
-<article class="card" data-search="video conferencing teams room camera network troubleshooting">
-<div class="icon">📡</div>
+<article class="card problem-card" data-search="camera not working usb camera ptz video conferencing">
+<div class="card-icon">📷</div>
+<h3>Camera Not Working</h3>
+<p>Check power, USB or network connectivity, camera selection and control settings.</p>
+<a class="card-link" href="#downloads">Open checklist →</a>
+</article>
+
+<article class="card problem-card" data-search="teams room connectivity network login meeting">
+<div class="card-icon">💻</div>
 <h3>Meeting Room Issues</h3>
-<p>Learn troubleshooting for room systems, cameras, connectivity and meetings.</p>
-<a href="#tutorials" class="card-link">Learn more →</a>
+<p>Check Teams Rooms status, account connectivity, peripherals and system health.</p>
+<a class="card-link" href="#downloads">Open checklist →</a>
+</article>
+
+<article class="card problem-card" data-search="av over ip network multicast packet loss">
+<div class="card-icon">🌐</div>
+<h3>AV Network Problems</h3>
+<p>Check link status, IP configuration, VLAN, multicast and network connectivity.</p>
+<a class="card-link" href="#downloads">Open checklist →</a>
+</article>
+
+<article class="card problem-card" data-search="usb c hdmi content sharing presentation">
+<div class="card-icon">🔌</div>
+<h3>Content Sharing Issues</h3>
+<p>Verify USB-C or HDMI input, adapter, switcher, source resolution and display output.</p>
+<a class="card-link" href="#downloads">Open checklist →</a>
 </article>
 
 </div>
+
 </div>
 </section>
 
-<!-- TUTORIALS -->
+<!-- =====================================
+     TUTORIALS
+===================================== -->
 
 <section id="tutorials">
 
 <div class="wrap">
 
 <div class="section-head">
-<div class="kicker">Watch and learn</div>
-<h2>Video Tutorials</h2>
-<p>Practical AV tutorials explained in simple Hindi and English for engineers and technicians.</p>
+<div class="kicker">Video Learning Centre</div>
+<h2>Practical AV Video Tutorials</h2>
+<p>Learn through practical demonstrations and simple explanations in Hindi and English.</p>
 </div>
 
 <div class="grid">
 
-<article class="card" data-search="wireless content sharing tutorial">
-<div class="icon">📲</div>
+<article class="card" data-search="wireless content sharing presentation">
+<div class="card-icon">📲</div>
 <h3>Wireless Content Sharing</h3>
-<p>Understand wireless content sharing and meeting-room presentation workflows.</p>
-<a href="https://www.youtube.com/results?search_query=AV+Solutions+Hub+Wireless+Content+Sharing" target="_blank" rel="noopener" class="card-link">Watch on YouTube ↗</a>
+<p>Understand wireless presentation and meeting room content-sharing workflows.</p>
+<a class="card-link" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub+Wireless+Content+Sharing" target="_blank" rel="noopener">Watch video ↗</a>
 </article>
 
-<article class="card" data-search="wired content sharing hdmi usb c tutorial">
-<div class="icon">🔌</div>
+<article class="card" data-search="wired content sharing usb c hdmi switcher">
+<div class="card-icon">🔌</div>
 <h3>Wired Content Sharing</h3>
-<p>Learn USB-C, HDMI and AV switcher-based presentation connections.</p>
-<a href="https://www.youtube.com/results?search_query=AV+Solutions+Hub+Wired+Content+Sharing" target="_blank" rel="noopener" class="card-link">Watch on YouTube ↗</a>
+<p>Learn HDMI, USB-C and AV switcher-based presentation connections.</p>
+<a class="card-link" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub+Wired+Content+Sharing" target="_blank" rel="noopener">Watch video ↗</a>
 </article>
 
-<article class="card" data-search="av installation basics tutorial">
-<div class="icon">⚙️</div>
-<h3>AV Installation Basics</h3>
-<p>Understand AV installation practices, device connections and system setup.</p>
-<a href="https://www.youtube.com/results?search_query=AV+Solutions+Hub+AV+Installation" target="_blank" rel="noopener" class="card-link">Watch on YouTube ↗</a>
+<article class="card" data-search="ptz camera camera control">
+<div class="card-icon">📷</div>
+<h3>PTZ Camera Technology</h3>
+<p>Understand pan, tilt, zoom, camera presets and tracking concepts.</p>
+<a class="card-link" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub+PTZ+Camera" target="_blank" rel="noopener">Watch video ↗</a>
+</article>
+
+<article class="card" data-search="dsp audio signal flow biamp">
+<div class="card-icon">🎚️</div>
+<h3>DSP & Audio Basics</h3>
+<p>Understand DSP, audio routing, gain structure and signal processing.</p>
+<a class="card-link" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub+DSP+Audio" target="_blank" rel="noopener">Watch video ↗</a>
+</article>
+
+<article class="card" data-search="av over ip crestron dm nvx">
+<div class="card-icon">🌐</div>
+<h3>AV over IP</h3>
+<p>Explore network-based video distribution and AV-over-IP fundamentals.</p>
+<a class="card-link" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub+AV+over+IP" target="_blank" rel="noopener">Watch video ↗</a>
+</article>
+
+<article class="card" data-search="av troubleshooting installation">
+<div class="card-icon">🛠️</div>
+<h3>AV Installation & Support</h3>
+<p>Learn practical installation, testing and troubleshooting methods.</p>
+<a class="card-link" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub+Troubleshooting" target="_blank" rel="noopener">Watch video ↗</a>
 </article>
 
 </div>
 
 <div style="margin-top:25px">
-<a class="btn youtube" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub" target="_blank" rel="noopener">
-▶ Visit YouTube Channel
+<a class="btn btn-youtube" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub" target="_blank" rel="noopener">
+▶ Explore YouTube Content
 </a>
 </div>
 
 </div>
 </section>
 
-<!-- BLOG -->
+<!-- =====================================
+     SIGNAL FLOW
+===================================== -->
+
+<section id="signal-flow">
+
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Understand System Architecture</div>
+<h2>AV Signal Flow & System Diagrams</h2>
+<p>Learn how devices connect and how audio and video signals travel through a professional AV system.</p>
+</div>
+
+<div class="flow-panel">
+
+<h3>🎙️ Audio Signal Flow</h3>
+
+<div class="flow-line">
+<div class="flow-node audio">Microphone</div>
+<span class="flow-arrow">→</span>
+<div class="flow-node audio">DSP</div>
+<span class="flow-arrow">→</span>
+<div class="flow-node audio">Amplifier</div>
+<span class="flow-arrow">→</span>
+<div class="flow-node audio">Speaker</div>
+</div>
+
+</div>
+
+<div class="flow-panel">
+
+<h3>📹 Video Signal Flow</h3>
+
+<div class="flow-line">
+<div class="flow-node video">Laptop / Source</div>
+<span class="flow-arrow">→</span>
+<div class="flow-node video">Switcher</div>
+<span class="flow-arrow">→</span>
+<div class="flow-node video">Display</div>
+</div>
+
+</div>
+
+<div class="flow-panel">
+
+<h3>🌐 AV over IP Architecture</h3>
+
+<div class="flow-line">
+<div class="flow-node">Video Source</div>
+<span class="flow-arrow">→</span>
+<div class="flow-node">Encoder</div>
+<span class="flow-arrow">→</span>
+<div class="flow-node">Network Switch</div>
+<span class="flow-arrow">→</span>
+<div class="flow-node">Decoder</div>
+<span class="flow-arrow">→</span>
+<div class="flow-node">Display</div>
+</div>
+
+</div>
+
+<p class="section-note">These are simplified learning diagrams. Actual system architecture depends on equipment, configuration and installation requirements.</p>
+
+</div>
+</section>
+
+<!-- =====================================
+     MANUFACTURERS
+===================================== -->
+
+<section id="manufacturers">
+
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Industry Directory</div>
+<h2>Professional AV Manufacturers</h2>
+<p>Explore official manufacturer websites for product information, documentation, training and technical resources.</p>
+</div>
+
+<div class="grid">
+
+<article class="card brand-card" data-search="crestron control dm nvx av over ip">
+<div class="brand-letter">C</div>
+<h3>Crestron</h3>
+<p>Control systems, DM NVX, audio and video distribution.</p>
+<a class="card-link" href="https://www.crestron.com/" target="_blank" rel="noopener">Official Website ↗</a>
+</article>
+
+<article class="card brand-card" data-search="poly hp studio g62 video conferencing">
+<div class="brand-letter">P</div>
+<h3>Poly / HP</h3>
+<p>Video conferencing, room systems and collaboration devices.</p>
+<a class="card-link" href="https://www.hp.com/" target="_blank" rel="noopener">Official Website ↗</a>
+</article>
+
+<article class="card brand-card" data-search="biamp tesira forte dsp audio">
+<div class="brand-letter">B</div>
+<h3>Biamp</h3>
+<p>DSP, conferencing audio, microphones and loudspeakers.</p>
+<a class="card-link" href="https://www.biamp.com/" target="_blank" rel="noopener">Official Website ↗</a>
+</article>
+
+<article class="card brand-card" data-search="kramer switcher extender connectivity">
+<div class="brand-letter">K</div>
+<h3>Kramer</h3>
+<p>AV switching, signal extension and connectivity solutions.</p>
+<a class="card-link" href="https://www.kramerav.com/" target="_blank" rel="noopener">Official Website ↗</a>
+</article>
+
+<article class="card brand-card" data-search="lumens ptz camera tracking">
+<div class="brand-letter">L</div>
+<h3>Lumens</h3>
+<p>PTZ cameras, tracking cameras and video solutions.</p>
+<a class="card-link" href="https://www.mylumens.com/" target="_blank" rel="noopener">Official Website ↗</a>
+</article>
+
+<article class="card brand-card" data-search="logitech rally bar video conferencing">
+<div class="brand-letter">L</div>
+<h3>Logitech</h3>
+<p>Meeting room cameras, video bars and collaboration devices.</p>
+<a class="card-link" href="https://www.logitech.com/" target="_blank" rel="noopener">Official Website ↗</a>
+</article>
+
+<article class="card brand-card" data-search="crestron related air media wireless presentation">
+<div class="brand-letter">A</div>
+<h3>AirMedia</h3>
+<p>Wireless presentation and collaboration technology.</p>
+<a class="card-link" href="https://www.crestron.com/" target="_blank" rel="noopener">Explore Crestron ↗</a>
+</article>
+
+<article class="card brand-card" data-search="cisco conferencing network collaboration">
+<div class="brand-letter">C</div>
+<h3>Cisco</h3>
+<p>Enterprise collaboration, conferencing and networking.</p>
+<a class="card-link" href="https://www.cisco.com/" target="_blank" rel="noopener">Official Website ↗</a>
+</article>
+
+<article class="card brand-card" data-search="extron switcher extender control">
+<div class="brand-letter">E</div>
+<h3>Extron</h3>
+<p>AV switching, control and signal distribution.</p>
+<a class="card-link" href="https://www.extron.com/" target="_blank" rel="noopener">Official Website ↗</a>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- =====================================
+     BLOG
+===================================== -->
 
 <section id="blog">
 
 <div class="wrap">
 
 <div class="section-head">
-<div class="kicker">Latest knowledge</div>
-<h2>AV Blog & Latest Updates</h2>
-<p>Explore professional AV concepts, technology updates and learning articles.</p>
+<div class="kicker">Articles & Technical Knowledge</div>
+<h2>AV Blog & Engineering Insights</h2>
+<p>Explore practical AV topics, engineering knowledge and professional learning.</p>
 </div>
 
 <div class="grid">
 
-<article class="card" data-search="professional av technology latest trends">
-<div class="blog-tag">AV Technology</div>
-<h3>Understanding Professional AV Technology</h3>
-<p>Explore the technologies that make modern meeting rooms and collaboration spaces work.</p>
-<a href="#topics" class="card-link">Read more →</a>
+<article class="card" data-search="av engineer skills career learning">
+<span class="tag">Career Development</span>
+<h3>Essential Skills for Professional AV Engineers</h3>
+<p>Explore the technical skills required in AV installation, integration and troubleshooting.</p>
+<a href="#roadmap" class="card-link">Explore learning roadmap →</a>
 </article>
 
-<article class="card" data-search="av engineer troubleshooting tips">
-<div class="blog-tag">Engineering Tips</div>
-<h3>Improve Your AV Troubleshooting Skills</h3>
-<p>Learn why a systematic troubleshooting approach is important for AV engineers.</p>
-<a href="#troubleshooting" class="card-link">Read more →</a>
+<article class="card" data-search="av troubleshooting method audio video">
+<span class="tag">Technical Tips</span>
+<h3>How to Troubleshoot an AV System</h3>
+<p>Learn to isolate faults by following the complete signal path and testing each stage.</p>
+<a href="#troubleshooting" class="card-link">Explore troubleshooting →</a>
 </article>
 
-<article class="card" data-search="av learning career skills certifications">
-<div class="blog-tag">Career & Learning</div>
-<h3>Grow Your Professional AV Skills</h3>
-<p>Explore technical learning paths and important knowledge areas for AV professionals.</p>
-<a href="#tutorials" class="card-link">Read more →</a>
+<article class="card" data-search="av over ip network technology">
+<span class="tag">AV Technology</span>
+<h3>Understanding AV over IP</h3>
+<p>Learn the fundamentals of network-based AV signal distribution.</p>
+<a href="#signal-flow" class="card-link">Explore diagrams →</a>
+</article>
+
+<article class="card" data-search="dsp audio echo cancellation">
+<span class="tag">Audio Engineering</span>
+<h3>What is DSP in Professional AV?</h3>
+<p>Understand signal processing, AEC, EQ, gain and audio routing.</p>
+<a href="#library" class="card-link">Explore AV Library →</a>
+</article>
+
+<article class="card" data-search="usb c hdmi content sharing">
+<span class="tag">Connectivity</span>
+<h3>HDMI vs USB-C in Meeting Rooms</h3>
+<p>Understand the role of different connections in wired content sharing.</p>
+<a href="#tutorials" class="card-link">Explore tutorials →</a>
+</article>
+
+<article class="card" data-search="video conferencing meeting room design">
+<span class="tag">Collaboration</span>
+<h3>Understanding Meeting Room AV Systems</h3>
+<p>Learn how cameras, microphones, displays and room computers work together.</p>
+<a href="#categories" class="card-link">Explore categories →</a>
 </article>
 
 </div>
 </div>
 </section>
 
-<!-- ABOUT -->
+<!-- =====================================
+     AV GLOSSARY
+===================================== -->
+
+<section id="glossary">
+
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Learn AV Terminology</div>
+<h2>Professional AV Glossary</h2>
+<p>Understand common technical terms used by AV engineers and technicians.</p>
+</div>
+
+<div class="glossary-list">
+
+<div class="glossary-item" data-search="aec acoustic echo cancellation">
+<strong>AEC – Acoustic Echo Cancellation</strong>
+<p>Technology that reduces acoustic echo during conferencing.</p>
+</div>
+
+<div class="glossary-item" data-search="av over ip network">
+<strong>AV over IP</strong>
+<p>Distribution of audio and video using an IP network.</p>
+</div>
+
+<div class="glossary-item" data-search="dsp digital signal processing">
+<strong>DSP – Digital Signal Processing</strong>
+<p>Processing and controlling digital audio signals.</p>
+</div>
+
+<div class="glossary-item" data-search="edid extended display identification data">
+<strong>EDID</strong>
+<p>Display information used to communicate supported video formats.</p>
+</div>
+
+<div class="glossary-item" data-search="hdmi high definition multimedia interface">
+<strong>HDMI</strong>
+<p>Interface for transmitting digital video and audio.</p>
+</div>
+
+<div class="glossary-item" data-search="ptz pan tilt zoom">
+<strong>PTZ – Pan Tilt Zoom</strong>
+<p>Camera movement and zoom functionality.</p>
+</div>
+
+<div class="glossary-item" data-search="poe power over ethernet">
+<strong>PoE – Power over Ethernet</strong>
+<p>Technology that supplies electrical power through Ethernet cabling.</p>
+</div>
+
+<div class="glossary-item" data-search="vlan virtual local area network">
+<strong>VLAN</strong>
+<p>A logical network separation within a switched network.</p>
+</div>
+
+<div class="glossary-item" data-search="usb universal serial bus">
+<strong>USB – Universal Serial Bus</strong>
+<p>Interface used for connecting devices and transferring data.</p>
+</div>
+
+<div class="glossary-item" data-search="aec agc automatic gain control">
+<strong>AGC – Automatic Gain Control</strong>
+<p>Automatically adjusts audio gain according to signal level.</p>
+</div>
+
+<div class="glossary-item" data-search="multicast network">
+<strong>Multicast</strong>
+<p>Network communication that distributes data to a selected group of receivers.</p>
+</div>
+
+<div class="glossary-item" data-search="aec eq equalization">
+<strong>EQ – Equalization</strong>
+<p>Adjusting frequency response in an audio signal.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- =====================================
+     LEARNING ROADMAP
+===================================== -->
+
+<section id="roadmap">
+
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Professional Development</div>
+<h2>AV Engineer Learning Roadmap</h2>
+<p>Build your technical knowledge gradually, from basic AV concepts to advanced system integration.</p>
+</div>
+
+<div class="roadmap">
+
+<div class="roadmap-item">
+<div class="roadmap-number">01</div>
+<h3>AV Fundamentals</h3>
+<p>Learn audio, video, connectors, cables, displays and basic equipment functions.</p>
+<a href="#categories" class="card-link">Start learning →</a>
+</div>
+
+<div class="roadmap-item">
+<div class="roadmap-number">02</div>
+<h3>System Integration</h3>
+<p>Understand DSP, switching, cameras, conferencing and signal flow.</p>
+<a href="#signal-flow" class="card-link">Learn integration →</a>
+</div>
+
+<div class="roadmap-item">
+<div class="roadmap-number">03</div>
+<h3>Networking & Control</h3>
+<p>Learn IP networking, AV over IP, control systems and automation.</p>
+<a href="#manufacturers" class="card-link">Explore technology →</a>
+</div>
+
+<div class="roadmap-item">
+<div class="roadmap-number">04</div>
+<h3>Advanced Troubleshooting</h3>
+<p>Develop fault isolation, configuration, testing and verification skills.</p>
+<a href="#troubleshooting" class="card-link">Practise troubleshooting →</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- =====================================
+     DOWNLOADS
+===================================== -->
+
+<section id="downloads">
+
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Practical Resources</div>
+<h2>AV Engineer Checklists & Resources</h2>
+<p>Use practical checklists while inspecting and troubleshooting AV systems.</p>
+</div>
+
+<div class="download-panel">
+
+<div>
+<div class="card-icon">📋</div>
+<h3>AV Troubleshooting Checklist</h3>
+<p style="font-size:12px;color:#64748B">
+Basic inspection points for audio, video, connectivity, power and system verification.
+</p>
+</div>
+
+<button class="btn btn-blue" id="printChecklist" type="button">
+Print / Save PDF
+</button>
+
+</div>
+
+</div>
+</section>
+
+<!-- =====================================
+     FAQ
+===================================== -->
+
+<section id="faq">
+
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Frequently Asked Questions</div>
+<h2>AV Technology FAQs</h2>
+<p>Answers to common questions about professional AV technology and learning.</p>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button">
+What is Professional AV Technology? +
+</button>
+<div class="faq-answer">
+Professional AV technology combines audio, video, displays, conferencing, control and connectivity equipment for communication and collaboration.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button">
+What should a beginner learn first? +
+</button>
+<div class="faq-answer">
+Start with audio and video fundamentals, common connectors, signal flow and the functions of basic AV devices.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button">
+What is AV over IP? +
+</button>
+<div class="faq-answer">
+AV over IP is a method of transporting audio and video signals over an IP network using compatible encoders, decoders and network infrastructure.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button">
+What does an AV engineer do? +
+</button>
+<div class="faq-answer">
+An AV engineer works with AV system design, installation, configuration, testing, integration, maintenance and troubleshooting.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button">
+Where can I learn more about AV equipment? +
+</button>
+<div class="faq-answer">
+Use the AV Technology Library and manufacturer directory on this website to explore product information and official documentation.
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- =====================================
+     ABOUT AND CONTACT
+===================================== -->
 
 <section id="about">
 
 <div class="wrap">
 
-<div class="feature">
+<div class="about-panel">
 
 <div>
-
 <div class="kicker">About AV Solutions Hub</div>
 
-<h2>Learn the technology behind every great meeting.</h2>
+<h2>Making Professional AV Technology Easier to Understand.</h2>
 
 <p>
-AV Solutions Hub is an educational platform for AV engineers, IT professionals and technicians. Our goal is to make professional AV topics easier to understand through practical tutorials, useful examples and simple explanations in Hindi and English.
+AV Solutions Hub is an educational platform for AV engineers, IT professionals and technicians. It focuses on professional audio visual systems, video conferencing, DSP, control systems, AV over IP, connectivity and practical troubleshooting.
 </p>
 
-<a class="btn youtube" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub" target="_blank" rel="noopener">
-▶ Explore our YouTube content
+<p>
+Our aim is to share useful technical knowledge through simple explanations, practical examples, diagrams and video tutorials in Hindi and English.
+</p>
+
+<a class="btn btn-youtube" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub" target="_blank" rel="noopener">
+▶ Visit YouTube
 </a>
 
 </div>
 
-<div class="feature-visual">
-<div class="play">▶</div>
+<div class="about-visual">
+🎧
 </div>
 
 </div>
 
-<div style="margin-top:35px" id="contact">
+<div class="contact-panel" id="contact">
 
-<div class="section-head">
-<div class="kicker">Get in touch</div>
-<h2>About & Contact</h2>
-<p>Have a question about professional AV technology or want to learn something new? Connect with AV Solutions Hub.</p>
-</div>
+<div class="kicker">Contact & Connect</div>
 
-<div class="contact-box">
-<h3>Let's connect!</h3>
-<p>Explore our tutorials and follow AV Solutions Hub for more professional AV learning content.</p>
-<a class="btn primary" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub" target="_blank" rel="noopener">
-Visit YouTube ↗
+<h2>Let's Connect and Learn Together.</h2>
+
+<p>
+Have a question, technical topic suggestion or collaboration idea? Connect with AV Solutions Hub.
+</p>
+
+<a class="btn btn-blue" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub" target="_blank" rel="noopener">
+YouTube Channel ↗
 </a>
-</div>
+
+<!-- Replace the placeholder below with your actual email address -->
+<a class="btn btn-light" href="mailto:YOUR-EMAIL@example.com">
+Email Contact
+</a>
 
 </div>
+
 </div>
 </section>
 
-<!-- FINAL CTA -->
+<!-- =====================================
+     FINAL CTA
+===================================== -->
 
 <section id="start">
 
@@ -1032,108 +1877,263 @@ Visit YouTube ↗
 <div class="cta">
 
 <div>
-<h2>Ready to level up your AV skills?</h2>
-<p>Explore tutorials and keep learning with AV Solutions Hub.</p>
+<h2>Ready to grow your AV knowledge?</h2>
+<p>Learn, connect and troubleshoot with AV Solutions Hub.</p>
 </div>
 
-<a class="btn youtube" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub" target="_blank" rel="noopener">
+<a class="btn btn-youtube" href="https://www.youtube.com/results?search_query=AV+Solutions+Hub" target="_blank" rel="noopener">
 ▶ Explore YouTube
 </a>
 
 </div>
+
 </div>
 </section>
 
+<!-- SEARCH MESSAGE -->
+
 <div class="wrap">
+<div class="search-status" id="searchStatus" aria-live="polite"></div>
 <div class="no-results" id="noResults">
-No matching content found. Try another AV keyword.
+No matching content found. Try another keyword, such as DSP, HDMI, Poly or Crestron.
 </div>
 </div>
 
 </main>
 
-<!-- FOOTER -->
+<!-- =====================================
+     FOOTER
+===================================== -->
 
 <footer>
-<div class="wrap foot">
 
+<div class="wrap footer-content">
+
+<div>
+<strong>AV SOLUTIONS HUB</strong>
+<p>Learn • Connect • Troubleshoot</p>
 <span>© <span id="year"></span> AV Solutions Hub. All rights reserved.</span>
+</div>
 
-<span>Learn • Connect • Troubleshoot</span>
+<div class="footer-links">
+<a href="#home">Home</a>
+<a href="#library">AV Library</a>
+<a href="#tutorials">Tutorials</a>
+<a href="#blog">Blog</a>
+<a href="#about">Contact</a>
+</div>
 
 </div>
+
 </footer>
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
 
 <script>
 
-// MOBILE NAVIGATION
+// 1. AUTOMATIC COPYRIGHT YEAR
 
-const menu = document.getElementById('menu');
-const links = document.getElementById('navlinks');
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
-menu.addEventListener('click', () => {
-  links.classList.toggle('show');
+
+// 2. MOBILE NAVIGATION
+
+const menu = document.getElementById("menu");
+const navlinks = document.getElementById("navlinks");
+
+menu.addEventListener("click", function() {
+  navlinks.classList.toggle("show");
 });
 
-// CLOSE MENU AFTER CLICK
-
-links.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => {
-    links.classList.remove('show');
+navlinks.querySelectorAll("a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    navlinks.classList.remove("show");
   });
 });
 
-// AUTOMATIC COPYRIGHT YEAR
 
-document.getElementById('year').textContent =
-  new Date().getFullYear();
+// 3. WEBSITE SEARCH
 
-// WEBSITE SEARCH
+const searchInput = document.getElementById("siteSearch");
+const clearButton = document.getElementById("clearSearch");
+const searchStatus = document.getElementById("searchStatus");
+const noResults = document.getElementById("noResults");
 
-const searchInput = document.getElementById('siteSearch');
-const clearButton = document.getElementById('clearSearch');
-const cards = document.querySelectorAll('[data-search]');
-const noResults = document.getElementById('noResults');
+const searchableItems =
+  document.querySelectorAll("[data-search]");
 
 function searchWebsite() {
 
-  const query = searchInput.value.toLowerCase().trim();
-  let visibleCount = 0;
+  const query = searchInput.value
+    .toLowerCase()
+    .trim();
 
-  cards.forEach(card => {
+  let matches = 0;
 
-    const keywords = card.dataset.search.toLowerCase();
-    const content = card.innerText.toLowerCase();
+  searchableItems.forEach(function(item) {
 
-    const matches =
+    const keywords =
+      (item.dataset.search || "").toLowerCase();
+
+    const content =
+      item.innerText.toLowerCase();
+
+    const found =
       !query ||
       keywords.includes(query) ||
       content.includes(query);
 
-    card.style.display = matches ? '' : 'none';
+    item.style.display = found ? "" : "none";
 
-    if (matches) {
-      visibleCount++;
+    if (found) {
+      matches++;
     }
 
   });
 
+  searchStatus.style.display =
+    query ? "block" : "none";
+
+  searchStatus.textContent =
+    query ? matches + " matching content item(s) found." : "";
+
   noResults.style.display =
-    query && visibleCount === 0 ? 'block' : 'none';
+    query && matches === 0 ? "block" : "none";
 
 }
 
-searchInput.addEventListener('input', searchWebsite);
+searchInput.addEventListener("input", searchWebsite);
 
-// CLEAR SEARCH
 
-clearButton.addEventListener('click', () => {
+// 4. CLEAR SEARCH
 
-  searchInput.value = '';
+clearButton.addEventListener("click", function() {
+
+  searchInput.value = "";
 
   searchWebsite();
 
   searchInput.focus();
+
+});
+
+
+// 5. LIBRARY CATEGORY FILTERS
+
+const filterButtons =
+  document.querySelectorAll(".filter-btn");
+
+const libraryCards =
+  document.querySelectorAll("#libraryGrid .card");
+
+filterButtons.forEach(function(button) {
+
+  button.addEventListener("click", function() {
+
+    filterButtons.forEach(function(btn) {
+      btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const category = button.dataset.filter;
+
+    libraryCards.forEach(function(card) {
+
+      const show =
+        category === "all" ||
+        card.dataset.category === category;
+
+      card.style.display = show ? "" : "none";
+
+    });
+
+  });
+
+});
+
+
+// 6. FAQ ACCORDION
+
+document.querySelectorAll(".faq-question")
+.forEach(function(button) {
+
+  button.addEventListener("click", function() {
+
+    const item = button.parentElement;
+
+    item.classList.toggle("open");
+
+  });
+
+});
+
+
+// 7. PRINT / SAVE CHECKLIST AS PDF
+
+document.getElementById("printChecklist")
+.addEventListener("click", function() {
+
+  const checklist = [
+    "AV SOLUTIONS HUB - TROUBLESHOOTING CHECKLIST",
+    "",
+    "1. POWER AND DEVICE STATUS",
+    "Check power, indicators and device boot status.",
+    "",
+    "2. PHYSICAL CONNECTIONS",
+    "Inspect HDMI, USB, Ethernet and audio cables.",
+    "",
+    "3. AUDIO",
+    "Check microphone, mute, DSP routing, amplifier and speakers.",
+    "",
+    "4. VIDEO",
+    "Check source, input selection, resolution, EDID and display.",
+    "",
+    "5. NETWORK",
+    "Check IP address, network link, VLAN and connectivity.",
+    "",
+    "6. CONFERENCING",
+    "Check camera, microphone, speakers and room system status.",
+    "",
+    "7. FINAL VERIFICATION",
+    "Test the complete system and confirm normal operation.",
+    "",
+    "AV Solutions Hub | Learn - Connect - Troubleshoot"
+  ];
+
+  const printWindow = window.open("", "_blank");
+
+  if (!printWindow) {
+    alert("Please allow pop-ups to print the checklist.");
+    return;
+  }
+
+  printWindow.document.write(
+    "<html><head><title>AV Troubleshooting Checklist</title>" +
+    "<style>body{font-family:Arial,sans-serif;padding:35px;line-height:1.8;color:#172033}h1{color:#2563EB;font-size:23px}p{margin:12px 0;border-bottom:1px solid #eee;padding-bottom:8px}</style>" +
+    "</head><body><h1>" +
+    checklist[0] +
+    "</h1>"
+  );
+
+  checklist.slice(1).forEach(function(line) {
+
+    if (line) {
+      printWindow.document.write(
+        "<p>" + line.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;") + "</p>"
+      );
+    }
+
+  });
+
+  printWindow.document.write("</body></html>");
+  printWindow.document.close();
+  printWindow.focus();
+
+  printWindow.print();
 
 });
 
